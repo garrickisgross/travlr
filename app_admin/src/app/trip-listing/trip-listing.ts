@@ -6,6 +6,7 @@ import { Trip } from '../models/trip';
 import { TripData } from '../services/trip-data';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { Authentication } from '../services/authentication';
 
 
 @Component({
@@ -22,7 +23,8 @@ export class TripListing {
   
   constructor(
     private tripDataService: TripData,
-    private router: Router          
+    private router: Router,
+    private authenticationService: Authentication          
   ){
     console.log("Trip Listing Constructor")
     this.trips$ = this.tripDataService.getTrips();
@@ -30,5 +32,9 @@ export class TripListing {
 
   public addTrip(): void {
     this.router.navigate(['add-trip']);
+  }
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 }
